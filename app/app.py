@@ -1,4 +1,5 @@
 """HTTP-приложение для проверки CI-конвейера."""
+# pylint: disable=import-error
 
 from flask import Flask, jsonify
 
