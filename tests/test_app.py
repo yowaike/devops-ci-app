@@ -1,12 +1,12 @@
 """Модульные тесты HTTP-интерфейса."""
-
+# pylint: disable=redefined-outer-name
 import pytest
 
 from app import create_app
 
 
 @pytest.fixture()
-def client():
+def test_client():
     """Создаёт изолированный тестовый клиент Flask."""
     app = create_app()
     app.config.update(TESTING=True)
@@ -14,16 +14,16 @@ def client():
         yield test_client
 
 
-def test_health(client):
+def test_health(test_client):
     """Проверяет код и тело ответа health endpoint."""
-    response = client.get("/health")
+    response = test_client.get("/health")
     assert response.status_code == 200
     assert response.get_json() == {"status": "ok"}
 
 
-def test_index(client):
+def test_index(test_client):
     """Проверяет основные сведения о службе."""
-    response = client.get("/")
+    response = test_client.get("/")
     assert response.status_code == 200
     assert response.get_json() == {
         "service": "devops-ci-app",

@@ -1,5 +1,5 @@
 app_image: "ghcr.io/yowaike/devops-ci-app"
-app_tag: "4dbf6108cf64787d6b10c84b8d51e8b5a0e52120"
+app_tag: "latest"
 app_container_name: "devops-ci-app"
 app_host_port: 5000
 app_internal_port: 5000
