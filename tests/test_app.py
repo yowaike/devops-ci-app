@@ -27,6 +27,6 @@ def test_index(test_client):
     assert response.status_code == 200
     assert response.get_json() == {
         "service": "devops-ci-app",
-        "version": "1.0.0",
+        version="1.1.0-kazakova",
         "status": "running",
     }
