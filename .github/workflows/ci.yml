@@ -31,8 +31,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Deploy (BROKEN ON PURPOSE)
+      - name: Deploy
         run: |
           echo "Начинаем деплой..."
-          # ОШИБКА: специально вызываем несуществующую команду
-          deploy-to-vm --host 127.0.0.1 
+          echo "Деплой успешно завершен (симуляция)"
